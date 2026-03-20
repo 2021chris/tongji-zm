@@ -1,0 +1,327 @@
+.container {
+  display: flex;
+  height: calc(100vh - 80px); /* 减去导航栏高度 */
+  padding: 10px;
+  background-color: #ffffff; /* 修改为白色背景 */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.inputGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.inputLabel {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.labelResult {
+    color: blue;
+}
+
+.textArea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: 1px solid #999;
+  font-size: 12px;
+  padding: 5px;
+  box-sizing: border-box;
+  overflow: auto; /* 允许显示滚动条 */
+  white-space: pre-wrap; /* 自动换行 */
+  line-height: 1.2; /* 缩小行间距 */
+}
+
+/* 恢复滚动条显示 */
+.textArea::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+  height: 8px;
+}
+
+.textArea::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.textArea::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* 左侧面板：输入框 */
+.leftPanel {
+  flex: 4; /* 占比 40% */
+  display: flex;
+  flex-direction: column;
+  padding-right: 10px;
+}
+
+/* 中间面板：属性按钮 */
+.middlePanel {
+  flex: 3; /* 占比 30% */
+  display: flex;
+  flex-direction: column;
+  padding-right: 10px;
+  overflow: hidden; /* 防止溢出 */
+}
+
+/* 属性按钮滚动容器 */
+.attrScrollContainer {
+  overflow-y: auto; /* 允许内部滚动 */
+  flex: 1; /* 占据剩余空间 */
+  padding-bottom: 0px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 隐藏属性网格的滚动条但保持可滚动 */
+.attrScrollContainer::-webkit-scrollbar {
+  display: none; 
+}
+
+.attrGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px; /* 增加间距 */
+  margin-bottom: 3px; /* 增加间距 */
+}
+
+.attrGrid6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px; /* 增加间距 */
+  margin-bottom: 3px; /* 增加间距 */
+}
+
+/* 统一样式，用于 attrBtn, zodiacBtn, controlBtn */
+.stdBtn {
+  padding: 5px 0; /* 减小内边距 */
+  font-size: 12px; /* 减小字号 */
+  border: 1px solid #ccc;
+  background-color: #e0e0e0;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1.2;
+}
+
+.attrBtn {
+  composes: stdBtn;
+}
+
+.attrBtn:hover {
+  background-color: #d0d0d0;
+}
+
+.attrBtn.active {
+  background-color: #bbb;
+  font-weight: bold;
+}
+
+/* 底部的大按钮 */
+.actionBtnGroup {
+  margin-top: 4px; /* 使用固定边距 */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 4px;
+  flex-shrink: 0; /* 防止被压缩 */
+  height: 120px; /* 固定高度以匹配右侧底部 */
+}
+
+.largeBtn {
+  width: 100%;
+  flex: 1; /* 均分高度 */
+  background-color: #0099ff;
+  color: white;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0; /* 清除 padding，使用 flex 居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.largeBtn:hover {
+    background-color: #0088ee;
+}
+
+/* 右侧面板：生肖和球 */
+.rightPanel {
+  flex: 3; /* 占比 30% */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 防止溢出 */
+}
+
+/* 创建右侧顶部滚动区域 */
+.rightTopScroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 隐藏滚动条 */
+.rightTopScroll::-webkit-scrollbar {
+    display: none;
+}
+
+.zodiacGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.zodiacBtn {
+  composes: stdBtn;
+}
+
+.ballGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 25px; /* 减小球下面的间距 */
+  margin-top: 15px; /* 增加球上面的间距 */
+  justify-items: center;
+}
+
+/* 基础球样式 */
+.ball {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: black;
+  font-size: 16px;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+  cursor: pointer;
+  background: radial-gradient(circle at 10px 10px, #ffffff 0%, #d9d9d9 40%, #808080 100%);
+  position: relative;
+}
+
+/* 移除伪元素，改用多重背景 */
+.ball::after {
+  display: none;
+}
+
+/* 红色球：中间半透明白圆 + 红色立体渐变 */
+.ballRed {
+  background: 
+    radial-gradient(circle at center, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.1) 65%, transparent 80%),
+    radial-gradient(circle at 10px 10px, #E57373 0%, #d13b45 40%, #79141a 100%);
+  color: black;
+  text-shadow: none;
+}
+
+/* 绿色球：中间半透明白圆 + 绿色立体渐变 */
+.ballGreen {
+  background: 
+    radial-gradient(circle at center, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.1) 65%, transparent 80%),
+    radial-gradient(circle at 10px 10px, #66BB6A 0%, #22754C 40%, #0f4e30 100%);
+  color: black;
+  text-shadow: none;
+}
+
+/* 蓝色球：中间半透明白圆 + 蓝色立体渐变 */
+.ballBlue {
+  background: 
+    radial-gradient(circle at center, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.1) 65%, transparent 80%),
+    radial-gradient(circle at 10px 10px, #64B5F6 0%, #264194 40%, #0f2261 100%);
+  color: black;
+  text-shadow: none;
+}
+
+/* 底部控制区 */
+.controlGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px; /* 增加间距 */
+  /* margin-top: auto; */
+  margin-bottom: 4px; /* 添加底部间距 */
+}
+
+.controlRow {
+    display: flex;
+    gap: 3px; /* 增加间距 */
+    margin-bottom: 3px; /* 增加间距 */
+}
+
+.controlBtn {
+  flex: 1;
+  composes: stdBtn;
+}
+
+.rangeInput {
+    flex: 1;
+    text-align: center;
+    border: 1px solid #ccc;
+    width: 25px; /* 进一步减小宽度 */
+    padding: 0;
+    font-size: 11px;
+}
+
+.bottomActions {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 2:1 比例 */
+    gap: 4px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    flex: 1; /* 均分高度 */
+}
+
+.clearBtn {
+    background-color: #0099ff;
+    color: white;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    height: 100%; /* 充满父容器 */
+}
+
+.scrollBtn {
+    background-color: #0099ff;
+    color: white;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    height: 100%; /* 充满父容器 */
+}
+
+.statBtn {
+    width: 100%;
+    margin-top: 4px;
+    background-color: #0099ff;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    letter-spacing: 10px;
+    flex: 1; /* 均分高度 */
+}
+
+/* 创建右侧底部区域容器 */
+.rightBottomArea {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    height: 120px; /* 固定高度，与 Middle 底部一致 */
+    flex-shrink: 0;
+    margin-bottom: 4px;
+}

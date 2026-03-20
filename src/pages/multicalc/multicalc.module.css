@@ -1,0 +1,260 @@
+
+.container {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    background-color: #f0f2f5;
+    padding: 10px;
+    gap: 10px;
+    box-sizing: border-box;
+    border-bottom: 2px solid #00aa00; /* 整个页面最底部加条绿色横线 */
+}
+
+.leftPanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rightPanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.section {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.headerTitle {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon {
+    color: #0056b3; /* Or the purple-ish color from image */
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.formGroup label {
+    font-size: 14px;
+    color: #666;
+}
+
+.input, .select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #f9f9f9;
+}
+
+.resultBar {
+    text-align: center;
+    font-size: 14px;
+    color: #333;
+    border-radius: 4px;
+}
+
+.highlightRed {
+    color: #ff4d4f;
+    font-weight: bold;
+}
+
+.headerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tabGroup {
+    display: flex;
+    background: #e6e6e6;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.tabBtn {
+    border: none;
+    background: transparent;
+    padding: 5px 15px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    color: #666;
+}
+
+.activeTab {
+    background: #0056b3; /* Blue background */
+    color: white;
+}
+
+.ballGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    padding: 5px 0;
+}
+
+.ball {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* border: none; remove default border */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: black; 
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    /* background: radial-gradient(circle at 10px 10px, white, #ccc); remove default background */
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Image 1 shows red numbers, white bg, thin colorful borders? */
+/* Image 3 shows blue selected background, white text */
+.ball {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none; /* No border as background is gradient */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: black; 
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    background: radial-gradient(circle at 10px 10px, white, #ccc); 
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Color styles for unselected balls (border and text color) */
+.red {
+    border: 1px solid red;
+    color: red;
+    background: white;
+}
+
+.blue {
+    border: 1px solid blue;
+    color: blue;
+    background: white;
+}
+
+.green {
+    border: 1px solid green;
+    color: green;
+    background: white;
+}
+
+/* Color styles for selected balls (background color and white text) */
+.redSelected {
+    background: radial-gradient(circle at 12px 12px, #ffcccc, #ff0000);
+    color: white;
+    text-shadow: 1px 1px 1px #000;
+    border: none;
+}
+
+.blueSelected {
+    background: radial-gradient(circle at 12px 12px, #ccccff, #0000ff);
+    color: white;
+    text-shadow: 1px 1px 1px #000;
+    border: none;
+}
+
+.greenSelected {
+    background: radial-gradient(circle at 12px 12px, #ccffcc, #00aa00);
+    color: white;
+    text-shadow: 1px 1px 1px #000;
+    border: none;
+}
+
+.calcButton {
+    background-color: #4169e1; /* Royal Blue */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calcButton:hover {
+    background-color: #3154b3;
+}
+
+/* Right Panel Styles */
+.resultContainer {
+    flex: 1; /* Take remaining space */
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.resultTitle {
+    color: blue;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.resultTextarea {
+    flex: 1;
+    /* width: 100%; */
+    border: 1px solid #ddd;
+    resize: none;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.browserContainer {
+    height: 250px;
+    flex-shrink: 0;
+    background: #999; /* 底部条颜色 */
+    /* border-radius: 8px; */
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid #ccc; /* 外边框 */
+    
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    border-bottom: 2px solid #999; /* 强制底部边框 */
+}
+
+.browserFrame {
+    flex: 1; /* 占据剩余空间 */
+    width: 100%;
+    border: none;
+    background: white;
+    display: block;
+}
+

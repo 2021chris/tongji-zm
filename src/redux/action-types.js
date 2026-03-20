@@ -1,0 +1,2 @@
+// 更新是否显示页头
+export const UPDATE_DISPLAY_HEADER = 'UPDATE_DISPLAY_HEADER';

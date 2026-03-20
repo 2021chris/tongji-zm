@@ -1,0 +1,188 @@
+.container {
+    height: calc(100vh - 80px);
+    width: 100%;
+    overflow: hidden;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.listContainer {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #f5f5f5;
+}
+
+.lotteryCard {
+    background: #fff;
+    margin-bottom: 10px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.cardHeader {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.ballsRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.ballColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1; /* 平分宽度 */
+}
+
+.plusSign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #ccc;
+    margin: 0 5px;
+    height: 32px; /* Match ball height approx */
+}
+
+/* Ball Styles from calculator/home but simplified */
+.ball {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: black;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    margin-bottom: 8px;
+    position: relative;
+    /* 默认背景，会被具体颜色覆盖 */
+    background: #e0e0e0;
+}
+
+/* 移除伪元素，改用多重背景 (Copy from home/calculator logic) */
+.ballRed {
+    background: 
+      radial-gradient(circle at center, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 65%, transparent 80%),
+      radial-gradient(circle at 10px 10px, #E57373 0%, #99353B 40%, #662227 100%);
+}
+  
+.ballGreen {
+    background: 
+      radial-gradient(circle at center, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 65%, transparent 80%),
+      radial-gradient(circle at 10px 10px, #66BB6A 0%, #22754C 40%, #113A26 100%);
+}
+  
+.ballBlue {
+    background: 
+      radial-gradient(circle at center, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 65%, transparent 80%),
+      radial-gradient(circle at 10px 10px, #64B5F6 0%, #264194 40%, #13204A 100%);
+}
+
+.attrRow {
+    font-size: 13px;
+    margin-bottom: 1px;
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+}
+
+.attrText {
+    margin: 0 1px;
+}
+
+/* Colors for text */
+.textRed { color: #d00000; }
+.textBlue { color: #005ce6; }
+.textGreen { color: #00a333; }
+.textGold { color: #d4af37; } /* Metal */
+.textWood { color: #228b22; } /* Wood */
+.textWater { color: #1e90ff; } /* Water */
+.textFire { color: #ff4500; } /* Fire */
+.textEarth { color: #8b4513; } /* Earth */
+
+/* Control Panel */
+.controlPanel {
+    border-top: 1px solid #ddd;
+    padding: 10px;
+    background: #fff;
+}
+
+.optionsRow {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+    padding: 8px;
+    border-left: 4px solid #ff9800; /* Orange bar */
+}
+
+.optionsLabel {
+    font-weight: bold;
+    margin-right: 10px;
+    color: #ff9800;
+}
+
+.checkboxLabel {
+    margin-right: 15px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.checkboxLabel input {
+    margin-right: 4px;
+}
+
+.tabsRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tabs {
+    display: flex;
+    gap: 20px;
+}
+
+.tabItem {
+    font-size: 16px;
+    cursor: pointer;
+    color: #007bff;
+    padding-bottom: 2px;
+}
+
+.tabItemActive {
+    color: #0056b3;
+    font-weight: bold;
+    border-bottom: 2px solid #0056b3;
+}
+
+.updateBtn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.updateBtn:hover {
+    background-color: #0056b3;
+}

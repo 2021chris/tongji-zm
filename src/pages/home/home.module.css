@@ -1,0 +1,335 @@
+
+/* home.module.css */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0px 10px 10px 10px;
+  background-color: #ffffff; /* White background as in reference */
+  overflow: hidden;
+  font-size: 14px;
+}
+
+/* Top Area */
+.topArea {
+  display: flex;
+  height: 33%; /* Adjust height to match reference */
+  margin-bottom: 5px;
+}
+
+.ballGridPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  /* border: 1px solid #ccc; */
+  margin-right: 10px;
+  padding: 5px;
+  overflow-y: auto;
+}
+
+.zodiacHeader {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  text-align: center;
+  font-weight: bold;
+  /* border-bottom: 1px solid #eee; */
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+  font-size: 18px; /* Larger font */
+}
+
+.zodiacCol {
+  padding: 2px;
+}
+
+.ballsContainer {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  position: relative; 
+}
+
+.ballCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px; /* Increased gap */
+}
+
+/* 基础球样式 */
+.ball {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: black;
+  font-size: 16px;
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+  cursor: pointer;
+  background: radial-gradient(circle at 10px 10px, #ffffff 0%, #d9d9d9 40%, #808080 100%);
+  position: relative;
+}
+
+/* 移除伪元素，改用多重背景 */
+.ball::after {
+  display: none;
+}
+
+/* 红色球：中间半透明白圆 + 红色立体渐变 */
+.ballRed {
+  background: 
+    radial-gradient(circle at center, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.1) 65%, transparent 80%),
+    radial-gradient(circle at 10px 10px, #E57373 0%, #d13b45 40%, #79141a 100%);
+  color: black;
+  text-shadow: none;
+}
+
+/* 绿色球：中间半透明白圆 + 绿色立体渐变 */
+.ballGreen {
+  background: 
+    radial-gradient(circle at center, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.1) 65%, transparent 80%),
+    radial-gradient(circle at 10px 10px, #66BB6A 0%, #22754C 40%, #0f4e30 100%);
+  color: black;
+  text-shadow: none;
+}
+
+/* 蓝色球：中间半透明白圆 + 蓝色立体渐变 */
+.ballBlue {
+  background: 
+    radial-gradient(circle at center, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.1) 65%, transparent 80%),
+    radial-gradient(circle at 10px 10px, #64B5F6 0%, #264194 40%, #0f2261 100%);
+  color: black;
+  text-shadow: none;
+}
+
+/* Grey style for killed balls */
+.ballGrey { 
+  background: #b0c4de; /* LightSteelBlueish grey */
+  color: #333; 
+  border: 1px solid #999;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+  text-shadow: none;
+}
+
+/* Hidden ball style (placeholder) */
+.ballHidden {
+  background: url('../../assets/images/00.png') no-repeat center center;
+  background-size: contain;
+  border: none;
+  box-shadow: none;
+  color: transparent; /* Hide text */
+}
+
+.infoRow {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+  margin-top: 0;
+  padding: 0;
+  border-top: none;
+  position: absolute;
+  bottom: 0px;
+  right: 10px;
+  width: auto;
+}
+
+.countText {
+  font-weight: bold;
+  color: #007bff;
+  margin-right: 15px;
+}
+
+.actionBtn {
+  background-color: #0099ff;
+  color: white;
+  border: none;
+  padding: 4px 15px; 
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+.actionBtn:hover { background-color: #0077cc; }
+
+/* Right Web View Placeholder */
+.webViewPanel {
+  width: 420px;
+  background: white;
+  border: 2px solid #ccc; /* Thicker border */
+  display: flex;
+  flex-direction: column;
+}
+
+.webContent {
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  color: #666;
+  background-color: #f9f9f9;
+  flex: 1;
+}
+
+.infoIcon {
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+  /* Use a circular background with i */
+  background: radial-gradient(circle, #4169e1, #00008b);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: serif;
+  font-weight: bold;
+  font-size: 24px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.webText h3 {
+  margin: 0 0 10px 0;
+  color: #4169e1;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.webText ul {
+  padding-left: 20px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.webText li {
+  margin-bottom: 5px;
+}
+
+/* Bottom Control Panel */
+.controlPanel {
+  flex: 1;
+  background: white;
+  border-top: 2px solid #00aa00; /* Green separator line */
+  padding: 5px 0;
+  overflow-y: auto;
+  display: flex; /* Use Flex for 3 columns */
+  gap: 10px;
+}
+
+.controlColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Gap between fieldsets */
+    padding: 0 5px;
+}
+
+/* Fieldset Style */
+.filterGroup {
+  border: 1px solid #ccc;
+  padding: 4px;
+  border-radius: 3px;
+  margin: 0;
+  min-width: 0; /* Prevent flex overflow */
+}
+
+/* Legend Style */
+.groupTitle {
+  font-size: 12px;
+  color: #333;
+  padding: 0 4px;
+  margin: 0;
+  font-weight: normal;
+  width: auto;
+}
+
+.checkboxGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0; /* Remove gap, use percentage width for items */
+}
+
+.checkboxItem {
+  display: flex;
+  align-items: center;
+  font-size: 13px; 
+  cursor: pointer;
+  white-space: nowrap;
+  color: #000;
+  box-sizing: border-box;
+  padding-right: 2px;
+  margin-bottom: 2px;
+}
+
+/* Fixed width helpers */
+.col2 { width: 50%; }
+.col3 { width: 33.33%; }
+.col4 { width: 25%; }
+.col5 { width: 20%; }
+.col6 { width: 16.66%; }
+.colAuto { width: auto; margin-right: 10px; }
+
+.checkboxItem input {
+  margin-right: 3px;
+  width: 14px;
+  height: 14px;
+}
+
+/* Manual Input Area */
+.manualInputArea {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.radioGroup {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.radioLabel {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radioLabel input {
+    margin-right: 3px;
+}
+
+.inputRow {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+}
+
+.manualInput {
+  flex: 1;
+  padding: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.confirmBtn {
+  padding: 5px 15px;
+  background: #eee;
+  border: 1px solid #999;
+  cursor: pointer;
+  font-size: 13px;
+}
+.confirmBtn:hover {
+    background-color: #ddd;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  /* .controlPanel {
+    flex-direction: column;
+  } */
+}

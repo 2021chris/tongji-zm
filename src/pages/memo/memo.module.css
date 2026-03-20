@@ -1,0 +1,102 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px); /* Adjust based on navbar height */
+    padding: 10px;
+    background-color: #fff;
+    box-sizing: border-box;
+}
+
+.mainContent {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.leftPanel {
+    width: 250px;
+    border: 1px solid #999;
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+.fileList {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.fileItem {
+    padding: 5px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fileItem:hover {
+    background-color: #f0f0f0;
+}
+
+.fileItemActive {
+    background-color: #0078d7;
+    color: white;
+}
+
+.fileItemActive:hover {
+    background-color: #006cc1;
+}
+
+.rightPanel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pathInput {
+    width: 100%;
+    padding: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #999;
+    background-color: #f5f5f5;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.contentArea {
+    flex: 1;
+    width: 100%;
+    resize: none;
+    padding: 5px;
+    border: 1px solid #999;
+    font-family: monospace;
+    font-size: 16px;
+    box-sizing: border-box;
+    overflow-y: scroll;
+}
+
+.bottomBar {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.actionBtn {
+    padding: 10px 30px;
+    background-color: #0099ff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    min-width: 140px;
+}
+
+.actionBtn:hover {
+    background-color: #0088ee;
+}
