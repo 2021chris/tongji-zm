@@ -1,0 +1,25 @@
+directories:
+  output: dist
+  buildResources: build
+extends: null
+appId: com.tongji.tiaoma
+productName: 民间挑码助手
+asar: true
+compression: maximum
+files:
+  - filter:
+      - build/**/*
+      - electron/**/*
+      - package.json
+      - public/logo256.png
+      - '!**/node_modules/**/*'
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: public/logo256.png
+portable:
+  artifactName: ${productName}_${version}.${ext}
+  unpackDirName: minjian
+electronVersion: 39.2.7

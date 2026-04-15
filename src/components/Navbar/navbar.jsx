@@ -61,12 +61,9 @@ export default class NavBar extends Component {
         { id: 1, icon: faHome, path: "/", title: "首页" },
         { id: 2, icon: faCalculator, path: "/calculator", title: "统计器" }, // 映射到统计器
         { id: 3, icon: faLocationArrow, path: "/multi-calc", title: "复式计算" },
-        // { id: 4, icon: faStar, path: null, title: "收藏" }, // Placeholder
-        { id: 5, icon: faPenToSquare, path: "/memo", title: "备忘录" },
+        // { id: 5, icon: faPenToSquare, path: "/memo", title: "备忘录" },
         { id: 6, icon: faClock, path: "/lottery-info", title: "开奖信息" },
-        { id: 7, icon: faCog, path: "/attribute", title: "号码属性" },
-        // { id: 8, icon: faWrench, path: null, title: "设置" },
-        // { id: 9, icon: faQuestion, path: null, title: "帮助" },
+        // { id: 7, icon: faCog, path: "/attribute", title: "号码属性" },
     ];
 
     return (

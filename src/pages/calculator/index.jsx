@@ -193,12 +193,62 @@ export default class Calculator extends Component {
             });
         }
 
+        const tokenize = (s) => (s || '').split(/[\s,，]+/).map(t => t.trim()).filter(Boolean);
+        const isValidNumToken = (t) => /^\d{1,2}$/.test(t) && (() => {
+            const n = parseInt(t, 10);
+            return n >= 1 && n <= 49;
+        })();
+        const toTwoDigit = (n) => (n < 10 ? `0${n}` : `${n}`);
+
+        const resolveAttr = (key, visiting) => {
+            if (!attrMap[key]) return null;
+            if (visiting.has(key)) return [];
+            visiting.add(key);
+
+            const raw = attrMap[key];
+            const tokens = tokenize(raw);
+
+            const explicitNums = new Set();
+            const conditionSets = [];
+
+            tokens.forEach(t => {
+                if (isValidNumToken(t)) {
+                    explicitNums.add(toTwoDigit(parseInt(t, 10)));
+                    return;
+                }
+                if (attrMap[t]) {
+                    const resolved = resolveAttr(t, visiting) || [];
+                    conditionSets.push(new Set(resolved));
+                }
+            });
+
+            let outSet;
+            if (conditionSets.length === 0) {
+                outSet = new Set(explicitNums);
+            } else if (conditionSets.length === 1 && explicitNums.size === 0) {
+                outSet = conditionSets[0];
+            } else {
+                outSet = new Set(conditionSets[0]);
+                for (let i = 1; i < conditionSets.length; i++) {
+                    const s = conditionSets[i];
+                    outSet = new Set(Array.from(outSet).filter(x => s.has(x)));
+                }
+                if (explicitNums.size > 0) {
+                    outSet = new Set(Array.from(outSet).filter(x => explicitNums.has(x)));
+                }
+            }
+
+            visiting.delete(key);
+            return Array.from(outSet).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+        };
+
         // 第二步：使用滑动窗口逻辑解析输入
         // 规则：从左到右逐位遍历，按连续两位为一个检测单元，筛选出符合01-49（含首尾）的两位数字
         // 遍历规则为每次检测后向右移动 1 位
         
         const inputArr = [];
         const rawStr = processedData;
+        const maxAttrKeyLen = Object.keys(attrMap).reduce((m, k) => Math.max(m, k.length), 0);
 
         for (let i = 0; i < rawStr.length; i++) {
             // 1. 检查数字 (01-49)
@@ -215,13 +265,14 @@ export default class Calculator extends Component {
             }
 
             // 2. 检查属性词 (优先匹配最长的)
-            if (attrContent) {
-                for (let len = 4; len >= 1; len--) {
+            if (attrContent && maxAttrKeyLen > 0) {
+                for (let len = maxAttrKeyLen; len >= 1; len--) {
                     if (i + len <= rawStr.length) {
                         const sub = rawStr.substring(i, i + len);
                         if (attrMap[sub]) {
                             inputArr.push(sub);
-                            break; 
+                            i += len - 1;
+                            break;
                         }
                     }
                 }
@@ -245,6 +296,10 @@ export default class Calculator extends Component {
                         inputCategories[category][item] = 0;
                     }
                     inputCategories[category][item]++;
+                }
+                const resolved = resolveAttr(item, new Set());
+                if (resolved && resolved.length > 0) {
+                    return resolved.join(' ');
                 }
                 return attrMap[item];
             }

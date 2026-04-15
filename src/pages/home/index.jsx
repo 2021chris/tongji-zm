@@ -1,17 +1,18 @@
 
 import React, { Component } from 'react';
 import styles from './home.module.css';
+import localStore from 'store';
 import { 
     getBallColor, 
     getZodiacBalls, 
     formatNumber, 
-    ZODIAC_ELEMENTS, 
     ZODIAC_SKY_EARTH, 
     ZODIAC_FRONT_BACK, 
     ZODIAC_DOMESTIC_WILD 
 } from '../../utils/lotteryUtils';
 import { toast } from 'react-toastify';
 import { getAdvertBySeatApi } from '../../api/advertisement/index.js';
+import { ATTR_CONTENT_KEY } from '../../config';
 
 export default class Home extends Component {
     constructor(props) {
@@ -43,6 +44,36 @@ export default class Home extends Component {
         for(let i=1; i<=12; i++) {
             this.headers.push(this.numberToZodiac[i]);
         }
+
+        this.elementNumberMap = this.buildElementNumberMap(localStore.get(ATTR_CONTENT_KEY));
+    }
+
+    buildElementNumberMap = (attrContent) => {
+        const map = {};
+        if (!attrContent) return map;
+        const lines = attrContent.split('\n').map(l => l.trim()).filter(Boolean);
+        let inSection = false;
+        for (const line of lines) {
+            if (line.startsWith('〓〓【') && line.endsWith('】〓〓')) {
+                const sectionName = line.replace(/〓/g, '').replace(/【|】/g, '');
+                inSection = sectionName === '五行类';
+                continue;
+            }
+            if (!inSection) continue;
+            const parts = line.split('：');
+            if (parts.length !== 2) continue;
+            const key = parts[0].trim();
+            const tokens = parts[1].trim().split(/[\s,，]+/).map(t => t.trim()).filter(Boolean);
+            const set = new Set();
+            tokens.forEach(t => {
+                if (/^\d{1,2}$/.test(t)) {
+                    const n = parseInt(t, 10);
+                    if (!isNaN(n) && n >= 1 && n <= 49) set.add(n);
+                }
+            });
+            if (key) map[key] = set;
+        }
+        return map;
     }
 
     async componentDidMount() {
@@ -143,17 +174,13 @@ export default class Home extends Component {
         // 6. 杀五行 (Zodiac Element)
         if (key.startsWith('elem_z_')) {
             const elem = key.split('_')[2]; // elem_z_金
-            // Check if num's zodiac is in this element list
-            const zodiacs = ZODIAC_ELEMENTS[elem];
-            return zodiacs && zodiacs.includes(zodiac);
+            const set = this.elementNumberMap[elem];
+            return set ? set.has(num) : false;
         }
         if (key.startsWith('elem_n_')) {
-            // Number element - Not implemented yet (requires Na Yin map). 
-            // For now, assume it's same as Zodiac for demonstration or just don't kill anything.
-            // Or maybe map num to zodiac to element?
             const elem = key.split('_')[2];
-            const zodiacs = ZODIAC_ELEMENTS[elem];
-            return zodiacs && zodiacs.includes(zodiac);
+            const set = this.elementNumberMap[elem];
+            return set ? set.has(num) : false;
         }
 
         // 7. 杀单双、家野
